@@ -1,6 +1,6 @@
 version: 1
 project:
-  title: Website Title
+  title: Reuben A. Coleman
   # authors:
   #   - name: Author Name
   copyright: '2026'
@@ -27,23 +27,16 @@ project:
     - pages/references.bib
   toc:
     - file: index.md
-    - title: Preface
+    - title: About Me
       children:
-        - file: pages/preface.md
-    - title: Getting Started
+        - file: pages/about-me.md
+    - title: WorkExamples
       children:
-        - file: pages/part01/getting-started.md
-        - file: pages/part01/installation.md
-    - title: Examples
+        - file: pages/work-examples.md
+    - title: Contact
       children:
-        - file: pages/part02/first-example.md
-    - file: blog.md
-      children:
-        - file: tags/myst-markdown.md
-        - file: tags/tutorial.md
-        - file: tags/github-pages.md
-    - pattern: posts/*.md
-      hidden: true
+        - file: pages/contact.md
+
 site:
   options:
     logo: logo.png
@@ -52,9 +45,7 @@ site:
     folders: true
     style: custom.css
     # analytics_google: G-XXX
-  actions:
-    - title: RSS
-      url: https://opengeos.org/myst-website-template/rss.xml
+ 
   template: book-theme
   parts:
     primary_sidebar_footer: ''

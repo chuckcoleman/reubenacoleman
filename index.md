@@ -1,11 +1,11 @@
 ---
-title: Website Title
-subtitle: Subtitle of the book
+title: Reuben A. Coleman
+subtitle: Audio Engineer
 ---
 
 ## Introduction
 
-Welcome to the official repository for _**Website Title**_. This repository contains all the code examples featured in the book.
+I am an audio engineer specializing in mixing for music and picture, music recording, dialogue diting and sound design.  I have increasing experience in Dolby Atmos and game audio.
 
 ---
 
