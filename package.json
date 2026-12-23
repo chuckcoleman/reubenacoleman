@@ -1,0 +1,14 @@
+{
+  "name": "reubenacoleman",
+  "private": true,
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "build:pages": "node tools/build.mjs --pages"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "mystmd": "1.15.0"
+  }
+}

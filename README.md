@@ -1,94 +1,26 @@
-# MyST Website Template
+# Reuben A. Coleman
 
-A reusable template for building websites with [MyST Markdown](https://mystmd.org/) and automated deployment via GitHub Actions.
+This MyST portfolio is configured for https://chuckcoleman.github.io/reubenacoleman/ and uses the Book Theme from the uploaded project.
 
-## Features
+## Local preview
 
-- **MyST Markdown** source format with Jupyter notebook integration
-- **GitHub Pages** deployment on push to `main`
-- **Netlify PR previews** for pull request review
-- **Pre-commit hooks**: Black, codespell, nbstripout for code quality
+Use Node.js 22, npm 10 or later, and tar with xz support. In the folder containing this README, install the dependencies with `npm ci --ignore-scripts`. Run `npm run build` to generate `_build/html/` for your computer.
 
-## Quick Start
+- For the full MyST site, serve `_build/html/` as the root of a local HTTP server. For example, run `npx serve _build/html` and visit the address it prints.
+- For a quick preview, double-click `_build/html/index.html`. Opening the site as a file or under a local subfolder automatically selects the relative-link preview. It includes the four articles and their media, including a local copy of the showreel. Open `_build/html/preview/index.html` directly if scripts are disabled. Search and theme controls are available on the full MyST site.
 
-1. Click **Use this template** on GitHub to create a new repository
-2. Update `myst.yml` with your site title, author, and table of contents
-3. Replace placeholder content in `pages/` with your own pages
-4. Push to GitHub to trigger automated builds
+## GitHub Pages
 
-## Project Structure
+Run `npm run build:pages` to generate the production version in `_build/html/`. Publish that folder's contents at `https://chuckcoleman.github.io/reubenacoleman/`. Each build replaces the previous generated output, so rerun `npm run build` when returning to a local preview. The two commands set their own base paths, even if your terminal has BASE_URL set.
 
-```
-.
-├── myst.yml                    # MyST configuration
-├── index.md                    # Landing page
-├── requirements.txt            # Python dependencies
-├── logo.png                    # Site logo
-├── fav.ico                     # Favicon
-├── CNAME                       # Custom domain (optional)
-├── robots.txt                  # Search engine directives
-├── pages/                      # Site content
-│   ├── preface.md
-│   ├── part01/
-│   │   ├── getting-started.md
-│   │   └── installation.md
-│   ├── part02/
-│   │   └── first-example.md
-│   ├── references.bib          # Bibliography
-│   ├── jupytext.toml
-│   └── images/                 # Shared images
-├── .pre-commit-config.yaml     # Pre-commit hook configuration
-├── CONTRIBUTING.md              # Contribution guidelines
-├── CONDUCT.md                   # Code of conduct
-└── .github/workflows/
-    ├── build.yml               # PR preview builds (Netlify)
-    └── deploy.yml              # Production deployment (GitHub Pages)
-```
+The build uses MyST 1.15.0. Edit the Markdown files, `myst.yml` and `custom.css` to make permanent changes.
 
-## Customization
+The included GitHub Pages workflow builds from `main` using Node.js 22 and publishes the generated HTML. It also supports a manual run. The workflow belongs at `.github/workflows/deploy.yml` in the repository. Use GitHub Actions as the Pages source. No custom domain is configured in this package. Avoid retaining the template's old CNAME file.
 
-### Site Metadata
+## Media
 
-Edit `myst.yml`:
-- `project.title`: your site title
-- `project.authors`: author name(s)
-- `project.github`: your GitHub `username/repo`
-- `project.toc`: table of contents structure
+The source includes all uploaded photos and media. Only files used by the four pages enter the published site. The Cyberbrain web version preserves the original video stream and uses AAC stereo audio for playback. The original recording is in `pages/videos/rtc-cyberbrain-demo.mp4`. The showreel uses YouTube, and the portfolio includes a link to the full Google Drive folder.
 
-### Adding Pages
+## Theme
 
-1. Create a new `.md` file in the appropriate `pages/` subdirectory
-2. Add the file to `project.toc` in `myst.yml`
-
-## Building Locally
-
-```bash
-pip install -r requirements.txt
-npm install -g mystmd
-myst build --html
-```
-
-The built site will be in `_build/html/`.
-
-## Deployment
-
-### GitHub Pages (production)
-
-Pushes to `main` automatically trigger the `deploy.yml` workflow, which builds the HTML site and deploys to GitHub Pages.
-
-By default, `BASE_URL` is set to `/<repo-name>` so that asset paths work correctly when served at `username.github.io/repo-name/`. If you configure a custom domain (via `CNAME`), remove the `BASE_URL` environment variable from `deploy.yml` since the site will be served from the root.
-
-### Netlify (PR previews)
-
-Pull requests trigger the `build.yml` workflow, which builds a preview and posts the URL as a PR comment. Requires `NETLIFY_AUTH_TOKEN` and `NETLIFY_SITE_ID` secrets.
-
-## GitHub Secrets
-
-| Secret | Purpose |
-|--------|---------|
-| `NETLIFY_AUTH_TOKEN` | Netlify authentication for PR previews |
-| `NETLIFY_SITE_ID` | Netlify site ID for PR previews |
-
-## License
-
-[MIT](LICENSE)
+The archive in `tools/` contains the Book Theme runtime from the uploaded MyST template, revision `4c368fe4d6f73889e273b4e85a12dd7136fb50e4`. It allows the build to use the same theme without downloading a newer template. The theme is credited to Rowan Cockett and the contributors to [Jupyter Book's MyST Theme](https://github.com/jupyter-book/myst-theme) under the MIT license.

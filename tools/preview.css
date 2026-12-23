@@ -1,0 +1,24 @@
+* { box-sizing:border-box }
+html { color-scheme:dark; font:17px/1.6 Carlito,Calibri,"Segoe UI",Arial,sans-serif; background:#1e3a5f; color:#f7faff }
+body { margin:0 }
+header { background:#162d4c; border-bottom:1px solid #496889 }
+main, nav { width:min(100% - 2.5rem, 48rem); margin:auto }
+nav,footer { display:flex; flex-wrap:wrap; align-items:center; gap:.25rem 1.45rem }
+nav { padding:.75rem 0 }
+nav a { text-decoration:none; padding-block:.4rem; color:#deedff; border-block-end:2px solid transparent }
+nav a[aria-current] { color:white; border-color:#a8ddfa }
+a { color:#bae6fd; text-underline-offset:.2em; overflow-wrap:anywhere }
+a:hover { color:white }
+:focus-visible { outline:3px solid #f3ce86; outline-offset:4px }
+h1,h2 { line-height:1.13; letter-spacing:-.025em; text-wrap:balance }
+h1 { margin:clamp(1.5rem,5vw,3rem) 0 1rem; font-size:clamp(2.1rem,5vw,3.1rem) }
+h2 { font-size:1.45rem; margin:1.85rem 0 .65rem }
+.role { font-size:1.35rem; color:#c7d8ef; margin-top:-.55rem }
+p { margin:.7rem 0 1.2rem }
+article img, video, audio { display:block; width:100%; max-width:100%; height:auto; border-radius:.45rem; margin:1.4rem 0 }
+video { background:#0d1a2c; aspect-ratio:16/9 }
+audio { height:54px }
+article img { max-height:90vh; object-fit:contain }
+hr,footer { border:0; border-top:1px solid #496889; margin-top:2rem }
+footer { padding-block:1.4rem; justify-content:space-between }
+@media(max-width:520px){nav{display:grid;grid-template-columns:auto auto;gap:.2rem .8rem;font-size:.92rem}nav a {width:fit-content}}
